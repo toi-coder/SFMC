@@ -1,0 +1,17 @@
+SELECT 
+    a.*,
+    o.Buyer_User_Buyer__c AS O_Buyer_User_Buyer,
+    o.Buyer_Legal__c AS O_Buyer_Legal,
+    o.Buyer_Influencer_Beneficiary__c AS O_Buyer_Influencer_Beneficiary,
+    o.Buyer_Economic_Buyer__c AS O_Buyer_Economic_Buyer,
+    o.Buyer_Champion__c AS O_Buyer_Champion,
+    o.Buyer_Technical_Buyer__c AS O_Buyer_Technical_Buyer,
+    ocr.Role AS OC_Role
+FROM Master_Marketing_Audience a
+INNER JOIN CampaignMember_Salesforce c
+    ON a.AccountID = c.AccountId
+LEFT JOIN Opportunity_Salesforce o
+    ON o.AccountId = a.AccountID
+LEFT JOIN OpportunityContactRole_Salesforce ocr
+    ON ocr.contactId = a.Subscriberkey
+WHERE c.CampaignId = '701Sh00000m8zxGIAQ'
